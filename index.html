@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sublime Clock</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <main id="wrap" class="wrap pos-center" aria-label="Clock">
+    <div class="clock">
+      <div id="time" class="time" aria-live="polite">--:--</div>
+      <div id="date" class="date">-----</div>
+    </div>
+
+    <!-- Top-right controls -->
+    <div class="topControls">
+      <button id="settingsBtn" class="iconBtn" aria-label="Settings" title="Settings">⚙︎</button>
+      <button id="helpBtn" class="iconBtn" aria-label="Help" title="Help">?</button>
+    </div>
+
+    <!-- Settings Drawer -->
+    <aside id="settings" class="drawer hidden" aria-label="Settings" role="dialog" aria-modal="true">
+      <div class="drawerCard">
+        <div class="drawerHeader">
+          <div class="drawerTitle">Settings</div>
+          <button id="closeSettings" class="iconBtn small" aria-label="Close settings">✕</button>
+        </div>
+
+        <div class="drawerBody">
+          <div class="row">
+            <label class="switch">
+              <input id="toggleSeconds" type="checkbox" />
+              <span class="slider"></span>
+              <span class="switchLabel">Show seconds</span>
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="switch">
+              <input id="toggle24h" type="checkbox" />
+              <span class="slider"></span>
+              <span class="switchLabel">24-hour time</span>
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="switch">
+              <input id="toggleDate" type="checkbox" />
+              <span class="slider"></span>
+              <span class="switchLabel">Show date</span>
+            </label>
+          </div>
+
+          <hr class="sep" />
+
+          <div class="row grid2">
+            <label class="field">
+              <span class="fieldLabel">Theme</span>
+              <select id="themeSelect">
+                <option value="midnight">Midnight</option>
+                <option value="paper">Paper</option>
+                <option value="neon">Neon</option>
+                <option value="sunset">Sunset</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="fieldLabel">Alignment</span>
+              <select id="posSelect">
+                <option value="center">Center</option>
+                <option value="tl">Top Left</option>
+                <option value="tr">Top Right</option>
+                <option value="bl">Bottom Left</option>
+                <option value="br">Bottom Right</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <button id="resetBtn" class="primaryBtn">Reset to defaults</button>
+          </div>
+
+          <div class="hint">
+            Keyboard: <kbd>F</kbd> fullscreen, <kbd>S</kbd> seconds, <kbd>T</kbd> 12/24, <kbd>D</kbd> date, <kbd>Esc</kbd> close panels
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Help Overlay -->
+    <section id="help" class="help hidden" role="dialog" aria-modal="true" aria-label="Help">
+      <div class="helpCard">
+        <div class="helpTitle">Sublime Clock — Shortcuts</div>
+        <ul class="helpList">
+          <li><kbd>F</kbd> Fullscreen</li>
+          <li><kbd>S</kbd> Toggle seconds</li>
+          <li><kbd>T</kbd> Toggle 12/24 hour</li>
+          <li><kbd>D</kbd> Toggle date</li>
+          <li><kbd>Esc</kbd> Close panels</li>
+        </ul>
+        <div class="helpHint">Settings are saved locally in your browser.</div>
+        <button id="closeHelp" class="closeBtn">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
